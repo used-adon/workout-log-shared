@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Workout Log" />
+    <title>Workout Log</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="account">
+          <span class="account-label">Account</span>
+          <strong id="accountName">魁人</strong>
+        </div>
+
+        <nav class="month-tools" aria-label="月移動">
+          <button id="prevMonth" class="icon-button" type="button" aria-label="前月">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div id="currentMonth" class="month-title"></div>
+          <button id="nextMonth" class="icon-button" type="button" aria-label="翌月">
+            <span aria-hidden="true">›</span>
+          </button>
+        </nav>
+
+        <div id="legend" class="legend" aria-label="今月の部位別達成率"></div>
+
+        <button id="toggleSettingsButton" class="settings-toggle" type="button">部位の編集</button>
+        <div id="settingsPanel" class="settings-panel hidden" aria-label="部位と種目の設定">
+          <div class="section-title light-title">部位追加</div>
+          <div class="settings-row">
+            <input id="newBodyInput" type="text" placeholder="部位名" />
+            <select id="newBodyTarget"></select>
+            <button id="addBodyButton" class="mini-button" type="button">＋</button>
+          </div>
+          <div id="bodySettingsList" class="settings-list"></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="calendar-section" aria-label="トレーニングカレンダー">
+          <div id="calendarDetail" class="calendar-detail hidden"></div>
+          <div class="weekday-row">
+            <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </section>
+
+        <div class="view-tabs" role="tablist" aria-label="表示切替">
+          <button id="entryViewButton" class="view-tab active" type="button">記録入力</button>
+          <button id="trendViewButton" class="view-tab" type="button">記録の推移</button>
+        </div>
+
+        <section id="editorPanel" class="editor-section app-panel" aria-label="記録入力">
+          <header class="panel-header">
+            <div>
+              <span class="muted">Selected date</span>
+              <h1 id="selectedDateTitle"></h1>
+            </div>
+            <button id="todayButton" class="text-button" type="button">今日</button>
+          </header>
+
+          <div id="bodyTabs" class="body-tabs" role="tablist" aria-label="部位"></div>
+
+          <div class="entry-layout">
+            <form id="entryForm" class="entry-form">
+              <div id="recommendationNote" class="recommendation-note"></div>
+              <div class="form-row">
+                <label for="exerciseSelect">種目</label>
+                <select id="exerciseSelect"></select>
+              </div>
+              <div class="set-count-row">
+                <label for="setsInput">セット数</label>
+                <div class="stepper">
+                  <button id="decreaseSetsButton" type="button" aria-label="セット数を減らす">−</button>
+                  <input id="setsInput" type="number" min="1" step="1" inputmode="numeric" value="3" />
+                  <button id="increaseSetsButton" type="button" aria-label="セット数を増やす">＋</button>
+                </div>
+              </div>
+              <div class="set-notes-panel">
+                <div class="section-title">セット別備考</div>
+                <div id="setNotesList" class="set-notes-list"></div>
+              </div>
+              <div id="editActions" class="edit-actions hidden">
+                <button id="cancelEditButton" class="text-button" type="button">編集をやめる</button>
+              </div>
+              <button class="primary-button" type="submit">記録を保存</button>
+            </form>
+
+            <div class="reference-panel">
+              <div class="section-title">過去記録（2〜4個前）</div>
+              <div id="recentList" class="recent-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="trendPanel" class="trend-section app-panel hidden" aria-label="推移">
+          <header class="panel-header compact">
+            <div>
+              <span class="muted">Progress</span>
+              <h2 id="trendTitle">胸の推移</h2>
+            </div>
+          </header>
+          <canvas id="trendChart" width="820" height="320"></canvas>
+          <div id="trendTable" class="trend-table"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
