@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: workout-log-shared
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
